@@ -3,7 +3,9 @@ const http = require("http");
 const host = 'localhost';
 const port = 8000;
 
-const requestListener = function (req, res) {};
+const requestListener = function (req, res) {
+    res.setHeader("Content-Type", "text/html");
+};
 
 const server = http.createServer(requestListener);
 server.listen(port, host, () => {
