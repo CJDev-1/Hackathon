@@ -1,4 +1,4 @@
-
+'use strict'
 const express = require("express");
 const app = express();
 const ejs = require("ejs");
@@ -15,7 +15,7 @@ app.get("/", (req, res) => res.redirect("/home"));
 app.get('/home', (req, res) => {
     res.set("Content-Type", "text/html");
     res.status(200)
-    res.render("index")
+    res.render("home")
     
 })
 
