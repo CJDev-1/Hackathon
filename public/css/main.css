@@ -1,0 +1,43 @@
+
+*{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+nav img{
+    display: inline;
+    float: left;
+}
+
+nav ul{
+    list-style: none;
+}
+
+nav ul li{
+    background-color: rgb(49, 48, 48);
+    padding: 20px;
+    margin: 5%;
+    margin-top: 1%;
+    border: solid rgb(218, 206, 206) 3px;
+    float: left;
+}
+
+nav ul li:hover{
+    background-color: rgb(218, 206, 206);
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+}
+
+body{
+    background-color: black;
+}
+
+.register{
+    float: right;
+    margin-left: 3%;
+    margin-right: 3%;
+    
+}
+
