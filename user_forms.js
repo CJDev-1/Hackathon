@@ -31,6 +31,14 @@ app.use(passport.session());
 
 passport.use(new passportLocal.Strategy(userDB.authenticateUser));
 
+passport.serializeUser((user, done) =>{
+    done(null, user);
+});
+
+passport.deserializeUser((user, done) =>{
+    done(null, user);
+});
+
 userDB.setupDB();
 
 app.get("/", (req, res) => res.redirect("/home"));
