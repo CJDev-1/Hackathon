@@ -1,9 +1,9 @@
 'use strict'
 
 const express = require("express");
-const formidable = require("formidable")
-const passportLocal = require("passport-local");
+const bodyParser = require('body-parser');
 const passport = require("passport");
+const passportLocal = require("passport-local");
 const session = require('express-session')
 
 const ejs = require("ejs");
@@ -23,9 +23,13 @@ app.use(session({
     saveUninitialized: true
 }));
 
+app.use(bodyParser.urlencoded())
+
 app.use(passport.initialize())
 
 app.use(passport.session());
+
+passport.use(new passportLocal.Strategy(userDB.authenticateUser));
 
 userDB.setupDB();
 
@@ -42,42 +46,26 @@ for(let i = 0; i < views.length; i++){
     });
 }
 
-app.post("/login", async(req, res) => {
-    await passport.authenticate('local', {successRedirect: "/home", failureRedirect: "/login"})
-})
+app.post("/login", passport.authenticate('local', {successRedirect: '/home', failureRedirect: '/login'}));
 
 
 app.post("/signup", async (req, res) => {
 
     let redirect = "/login"
 
-    const form = new formidable.IncomingForm();
-    
-     await form.parse(req, (err, fields) => {
-        try {
-
-            userDB.addUser(fields["username"], fields["email"], fields["pass"]);
-
+    try{
+            userDB.addUser(req.body.username, req.body.email, req.body.password);
             
 
-        } catch (error) {
-            if (error.code = "SQLITE_CONSTRAINT_PRIMARYKEY"){
-                console.log("username already exists.");
-                redirect = "/signup";
-                return;
+        } 
+    catch (error) {
+        if (error.code = "SQLITE_CONSTRAINT_PRIMARYKEY"){
+            console.log("username already exists.");
+            redirect = "/signup";
+            return;
             }
         }
-
-        if (err){
-            console.log(err)
-            return;
-        }
-
-        console.log("authenticating!");
     
-    });
-    
-
     res.status(200);
     res.redirect(redirect)
 });
