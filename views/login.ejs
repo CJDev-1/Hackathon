@@ -15,6 +15,25 @@
             <a href="login"><li class="register">Login</li></a>
         </ul>
     </nav>
+
+    <div class="row">
+        <div class="col">
+            <h1>Sign Up:</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <form id="sign-up-form" action="/login" method="post" enctype="multipart/form-data">
+                <label for="email">User Name:</label>
+                <input class="auth-form" id="username" name="username" type="text" placeholder="jimmy1923" required><br>
+                <label for="email">Email Adress:</label>
+                <input class="auth-form" id="email" name="email" type="text" placeholder="example@cool.com" required><br>
+                <label for="pass">Enter Password:</label>
+                <input class="auth-form" id="password" name="password" type="password"required ><br>
+                <input type="submit">
+            </form>
+        </div>
+    </div>
 </body>
 <script src="../js/index.js"></script>
 </html>
