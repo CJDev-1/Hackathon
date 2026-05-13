@@ -1,14 +1,19 @@
 'use strict'
+
 const express = require("express");
 const formidable = require("formidable")
-const app = express();
 const ejs = require("ejs");
+const userDB = require("./users.js")
+const app = express();
 const port = 8080;
 
 
 app.set('view engine', 'ejs');
 
 app.use(express.static("public"));
+
+userDB.setupDB();
+
 app.get("/", (req, res) => res.redirect("/home"));
 
 let views = ["home", "login", "signup"];
