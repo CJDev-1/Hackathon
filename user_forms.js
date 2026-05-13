@@ -39,6 +39,7 @@ passport.deserializeUser((user, done) =>{
     done(null, user);
 });
 
+
 userDB.setupDB();
 
 app.get("/", (req, res) => res.redirect("/home"));
@@ -46,11 +47,10 @@ app.get("/", (req, res) => res.redirect("/home"));
 let views = ["home", "login", "signup"];
 
 for(let i = 0; i < views.length; i++){
-
     app.get(`/${views[i]}`, (req, res) => {
         res.set("Content-Type", "text/html");
         res.status(200);
-        res.render(views[i]);
+        res.render(views[i], {user: req.user});
     });
 }
 
