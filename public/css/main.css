@@ -1,6 +1,7 @@
 
 *{
     font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
 }
 
 body{
@@ -8,26 +9,34 @@ body{
     color:white
 }
 
-
 nav{
-    background-color: grey;
+    background-color: rgb(17, 17, 17); 
+    padding-top: 3%;
+}
+
+nav::after{
+    content: "";
+    display: table;
+    clear:both;
 }
 
 nav img{
     display: inline;
     float: left;
+    padding-left: 2%;
 }
 
 nav ul{
     list-style: none;
 }
 
+
 nav ul li{
-    background-color: rgb(49, 48, 48);
+    background-color: #151418;
     padding: 20px;
     margin: 5%;
     margin-top: 1%;
-    border: solid rgb(218, 206, 206) 3px;
+    border: solid #2e53dc 3px;
     float: left;
 }
 
@@ -36,34 +45,45 @@ nav ul li:hover{
 }
 
 nav a{
-    color: white;
+    color: #2e53dc;
     text-decoration: none;
 }
 
 form{
     display:flex;
     flex-direction: column;
+    justify-content: center;
 }
 
 label{
-    margin-top: 5px;
+    margin: 3% 0%;
+}
+
+input{
+    background-color: #393446;
+    border: none;
+    padding: 5%;
+}
+
+input:last-child{
+    margin: 10% 0%;
 }
 
 .register{
     float: right;
     margin-left: 3%;
     margin-right: 3%;
-    
 }
 
 .row{
-    clear: left;
+    clear: both;
     display: flex;
     justify-content: center;
+    padding-top: 5%;
 }
 
-.auth-form{
-    border-radius: 3px;;
+.grey-background{
+    background-color: #151418
 }
 
 
