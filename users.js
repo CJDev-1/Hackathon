@@ -15,10 +15,14 @@ function addUser(username, userEmail, password){
    db.exec(`INSERT INTO users(username, userEmail, password) VALUES('${username}', '${userEmail}', '${password}');`)
 }
 
-function authenticateUser(username, password, done){
-    const authStatement = db.prepare(`SELECT * FROM users WHERE username = '${username}'`);
+function readUser(username){
+    const userSearch = db.prepare(`SELECT * FROM users WHERE username = '${username}'`);
 
-    let user = authStatement.get();
+    return userSearch.get();
+}
+
+function authenticateUser(username, password, done){
+    let user = readUser(username);
 
     if(!user || user.password != password){
         return done(null, false);
@@ -29,5 +33,6 @@ function authenticateUser(username, password, done){
 module.exports = {
     setupDB: setupDB,
     addUser: addUser,
+    readUser, readUser,
     authenticateUser, authenticateUser
 }

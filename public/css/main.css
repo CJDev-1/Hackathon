@@ -40,6 +40,10 @@ nav ul li{
     float: left;
 }
 
+.post-link{
+    background-color: #151418;
+}
+
 nav ul li:hover{
     background-color: rgb(218, 206, 206);
 }
@@ -61,12 +65,20 @@ label{
 
 input{
     background-color: #393446;
+    color: #FFFFFF;
     border: none;
     padding: 5%;
 }
 
 input:last-child{
     margin: 10% 0%;
+    background-color: #0b1b53;
+    border: #393446 3px solid;
+}
+
+input:last-child:hover{
+    background-color: #2e53dc;
+    
 }
 
 .register{

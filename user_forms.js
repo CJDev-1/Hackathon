@@ -44,7 +44,7 @@ userDB.setupDB();
 
 app.get("/", (req, res) => res.redirect("/home"));
 
-let views = ["home", "login", "signup"];
+let views = ["home", "login", "signup", "leaderboard", "compete"];
 
 for(let i = 0; i < views.length; i++){
     app.get(`/${views[i]}`, (req, res) => {
@@ -55,6 +55,20 @@ for(let i = 0; i < views.length; i++){
 }
 
 app.post("/login", passport.authenticate('local', {successRedirect: '/home', failureRedirect: '/login'}));
+
+
+
+
+app.post("/logout", (req, res, done) => {
+    req.logout((err) => {
+        if (err){
+            console.log(err);
+            done(err);
+            return;
+        }
+        res.redirect("/home")
+    });
+})
 
 
 app.post("/signup", async (req, res) => {
@@ -68,7 +82,7 @@ app.post("/signup", async (req, res) => {
         } 
     catch (error) {
         if (error.code = "SQLITE_CONSTRAINT_PRIMARYKEY"){
-            console.log("username already exists.");
+            console.log(`${req.body.username} already exists.`);
             redirect = "/signup";
             return;
             }
